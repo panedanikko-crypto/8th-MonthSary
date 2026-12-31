@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 8th Monthsary &amp; Happy New Year, My Love 💜</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #fff1ff;
+    background:
+        radial-gradient(ellipse at 15% 20%, #5e2580 0%, transparent 38%),
+        radial-gradient(ellipse at 85% 75%, #702c91 0%, transparent 40%),
+        linear-gradient(145deg, #100019, #230532, #100019);
+}
+
+/* Background glow */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 50% 50%, #b35cff12, transparent 60%);
+}
+
+/* Bokeh lights */
+.bokeh {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bubble {
+    position: absolute;
+    bottom: -100px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffc9ff55, #d77bff15 55%, transparent 75%);
+    box-shadow: 0 0 25px #d77bff33;
+    animation: rise linear infinite;
+}
+
+.bubble:nth-child(1) {
+    width: 65px; height: 65px; left: 8%;
+    animation-duration: 17s;
+}
+.bubble:nth-child(2) {
+    width: 110px; height: 110px; left: 25%;
+    animation-duration: 23s; animation-delay: 3s;
+}
+.bubble:nth-child(3) {
+    width: 45px; height: 45px; left: 48%;
+    animation-duration: 15s; animation-delay: 1s;
+}
+.bubble:nth-child(4) {
+    width: 85px; height: 85px; left: 70%;
+    animation-duration: 20s; animation-delay: 5s;
+}
+.bubble:nth-child(5) {
+    width: 120px; height: 120px; left: 88%;
+    animation-duration: 25s; animation-delay: 2s;
+}
+.bubble:nth-child(6) {
+    width: 55px; height: 55px; left: 58%;
+    animation-duration: 19s; animation-delay: 7s;
+}
+.bubble:nth-child(7) {
+    width: 75px; height: 75px; left: 38%;
+    animation-duration: 22s; animation-delay: 4s;
+}
+
+@keyframes rise {
+    0% { transform: translateY(0) scale(.7); opacity: 0; }
+    15% { opacity: .8; }
+    85% { opacity: .6; }
+    100% { transform: translateY(-115vh) scale(1.3); opacity: 0; }
+}
+
+/* Floating flowers */
+.flower {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    opacity: .7;
+    animation: flowerFloat 9s ease-in-out infinite;
+    filter: drop-shadow(0 0 9px #e6aaff88);
+}
+
+.flower:nth-child(1) { top: 12%; left: 5%; font-size: 25px; }
+.flower:nth-child(2) { top: 35%; right: 7%; font-size: 32px; animation-delay: 2s; }
+.flower:nth-child(3) { bottom: 18%; left: 8%; font-size: 30px; animation-delay: 4s; }
+.flower:nth-child(4) { bottom: 35%; right: 5%; font-size: 23px; animation-delay: 1s; }
+.flower:nth-child(5) { top: 65%; left: 18%; font-size: 19px; animation-delay: 3s; }
+.flower:nth-child(6) { top: 15%; right: 22%; font-size: 20px; animation-delay: 5s; }
+
+@keyframes flowerFloat {
+    0%, 100% { transform: translateY(0) rotate(-12deg); }
+    50% { transform: translateY(-24px) rotate(14deg); }
+}
+
+/* Stars */
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: #ffe6ff;
+    text-shadow: 0 0 10px #fff, 0 0 20px #d58aff;
+    animation: twinkle 2.5s ease-in-out infinite alternate;
+}
+
+.star:nth-child(1) { top: 12%; left: 25%; }
+.star:nth-child(2) { top: 28%; left: 85%; animation-delay: .7s; }
+.star:nth-child(3) { top: 55%; left: 12%; animation-delay: 1.2s; }
+.star:nth-child(4) { top: 75%; left: 78%; animation-delay: .4s; }
+.star:nth-child(5) { top: 90%; left: 35%; animation-delay: 1.5s; }
+.star:nth-child(6) { top: 8%; left: 68%; animation-delay: 1s; }
+
+@keyframes twinkle {
+    from { opacity: .2; transform: scale(.7); }
+    to { opacity: 1; transform: scale(1.4); }
+}
+
+/* Main layout */
+.container {
+    position: relative;
+    z-index: 2;
+    width: min(900px, 92%);
+    margin: auto;
+    padding: 65px 0;
+    text-align: center;
+}
+
+.hero {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small-heading {
+    color: #e8b8ff;
+    letter-spacing: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero-flower {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.13); }
+}
+
+h1 {
+    font-size: clamp(36px, 8vw, 67px);
+    line-height: 1.15;
+    color: #fff0ff;
+    text-shadow: 0 0 25px #d18aff88;
+    margin-bottom: 20px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #f9c7ff, #c98aff, #fff0f8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #e4c9ed;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 580px;
+    margin-bottom: 35px;
+}
+
+.open-button {
+    display: inline-block;
+    border: 1px solid #e6b5ff99;
+    border-radius: 50px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, #9b50bd, #69318f);
+    color: white;
+    font-size: 15px;
+    font-family: inherit;
+    letter-spacing: 1px;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 0 25px #b45ee955;
+    transition: .3s;
+}
+
+.open-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px #d58affaa;
+}
+
+/* Decorative divider */
+.divider {
+    color: #e8b8ff;
+    font-size: 24px;
+    margin: 35px 0;
+    letter-spacing: 12px;
+}
+
+/* Letter card */
+.letter-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#open-letter:checked ~ #loveLetter {
+    display: block;
+}
+
+.letter {
+    display: none;
+    text-align: left;
+    padding: clamp(24px, 5vw, 55px);
+    margin: 30px auto;
+    border: 1px solid #e8c4ff44;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #ffffff13, #d9a1ff0b);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 15px 60px #00000055, inset 0 0 30px #ffffff08;
+    animation: letterOpen 1s ease forwards;
+}
+
+.letter.show {
+    display: block;
+}
+
+@keyframes letterOpen {
+    from { opacity: 0; transform: translateY(35px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.letter-title {
+    text-align: center;
+    color: #f5d7ff;
+    font-size: clamp(25px, 5vw, 36px);
+    margin-bottom: 12px;
+}
+
+.letter-subtitle {
+    text-align: center;
+    color: #d9a9ef;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.letter p {
+    font-size: 16px;
+    line-height: 2;
+    color: #f4e7f8;
+    margin-bottom: 23px;
+    text-align: left;
+}
+
+.highlight {
+    color: #ffc7fa;
+}
+
+.signature {
+    text-align: center;
+    margin-top: 40px;
+    color: #f3c3ff;
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+/* Ending */
+.ending {
+    padding: 70px 10px 30px;
+    animation: appear 2s ease;
+}
+
+.ending h2 {
+    font-size: clamp(28px, 6vw, 45px);
+    color: #f6d8ff;
+    text-shadow: 0 0 20px #d18aff77;
+    margin-bottom: 20px;
+}
+
+.ending p {
+    color: #e8cbed;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.big-heart {
+    font-size: 48px;
+    margin: 25px 0;
+    animation: heartbeat 1.7s infinite;
+}
+
+footer {
+    color: #c9a4d9;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 30px 10px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .container { padding-top: 45px; }
+    .hero { min-height: 78vh; }
+    .subtitle { font-size: 14px; }
+    .letter p { font-size: 15px; line-height: 1.9; }
+    .letter { border-radius: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Bokeh -->
+<div class="bokeh">
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+</div>
+
+<!-- Floating flowers -->
+<div class="flower">🌸</div>
+<div class="flower">🌷</div>
+<div class="flower">💜</div>
+<div class="flower">🌺</div>
+<div class="flower">🌼</div>
+<div class="flower">🪻</div>
+<div class="flower">💗</div>
+<div class="flower">💕</div>
+<div class="flower">💖</div>
+
+<!-- Sparkles -->
+<div class="stars">
+    <span class="star">✦</span>
+    <span class="star">✧</span>
+    <span class="star">✦</span>
+    <span class="star">✧</span>
+    <span class="star">✦</span>
+    <span class="star">✧</span>
+</div>
+
+<main class="container">
+
+    <!-- CSS-only letter toggle: works even when JavaScript is disabled -->
+    <input type="checkbox" id="open-letter" class="letter-toggle" aria-label="Open love letter">
+
+    <!-- Opening screen -->
+    <section class="hero">
+        <div class="small-heading">A little something from my heart</div>
+
+        <div class="hero-flower">💜🌷</div>
+
+        <h1>
+            Happy <span class="gradient-text">8th</span><br>
+            Monthsary,<br>
+            My Love
+        </h1>
+
+        <p class="subtitle">
+            Eight beautiful months with you, my love.
+            A new year, another chapter, and so many memories
+            still waiting for us to make together. 🥺
+        </p>
+
+        <label class="open-button" for="open-letter">Open Your Love Letter 💌</label>
+
+        <div class="divider">✧ ♡ ✧</div>
+        <p style="color:#dcb5ed; font-size:13px;">
+            Take your time, baby. Every word is for you.
+        </p>
+    </section>
+
+    <!-- Love letter -->
+    <section class="letter" id="loveLetter">
+
+        <h2 class="letter-title">To My Sweetheart 💜</h2>
+        <div class="letter-subtitle">EIGHT MONTHS OF US · A NEW YEAR TOGETHER</div>
+
+        <p>My sweetheart, 💜</p>
+
+        <p>
+            Happy 8th monthsary to us, and also Happy New Year, my love! 🎇
+            As this new year is starting, I was just sitting and thinking
+            about everything we've been through since we first started.
+            It's already eight months, and honestly, when I look back,
+            my heart feels so full and a little emotional at the same time.
+        </p>
+
+        <p>
+            I know we're not the perfect couple at all. There were so many
+            times we misunderstood each other. There were days with really
+            long silences that hurt so much, nights I felt so lonely, times
+            when we said things that accidentally hurt one another, and
+            moments when both of us were just so tired. There were even
+            days when I really thought we might not make it, days when my
+            heart hurt so badly and I almost wanted to give up.
+        </p>
+
+        <p>
+            But you know what I love the most about us? Every single time
+            things got messy, every time we hurt each other, we still
+            chose to forgive. We chose to talk instead of just shutting
+            each other out. We tried to listen, say sorry, understand,
+            and fix whatever was broken instead of just walking away.
+            Every tear, every hard talk, and every tough time we got
+            through together taught us how to love each other even more.
+        </p>
+
+        <p>
+            We learned to be more patient, to be softer with each other,
+            and to realize how much we really mean to one another after
+            every storm. I really appreciate you so much, love. I
+            appreciate every little effort you give for us, even on the
+            days you feel tired. I appreciate how you still choose to
+            understand me even when I'm being hard to deal with.
+        </p>
+
+        <p>
+            I appreciate every simple moment we share, every call, every
+            message, even the small good mornings and good nights. You
+            don't know how much every little thing you do makes my heart
+            so happy. I love you so deeply, more than I can ever say.
+            You make my world feel brighter just by being in it.
+        </p>
+
+        <p>
+            This 8th month, and as we step into this new year, I just
+            want you to know that I will keep trying my best for us.
+            I really hope I get to see you sooner, to finally be with
+            you in person, to hug you tight, to look at you, and to make
+            so many real, happy memories together. I want lots of laughs
+            to make up for all those sad, hard days we went through.
+        </p>
+
+        <p>
+            You're still my first love. No matter what problems come,
+            you're the one my heart always goes back to. I honestly hope
+            and dream that we get to stay together for the rest of our
+            lives. I want to grow old with you, to go through all the
+            good and bad days together, to keep forgiving and loving
+            each other over and over again.
+        </p>
+
+        <p>
+            Thank you for staying with me, for forgiving me whenever I
+            mess up, and for loving me even when I'm at my worst. Here's
+            to us, to more months, more years, and to getting through
+            everything together, side by side. 🤍
+        </p>
+
+        <div class="signature">
+            Forever yours,<br>
+            Yours always 💜
+            <br><br>
+            🌷 ♡ 🌷
+        </div>
+
+    </section>
+
+    <!-- Final message -->
+    <section class="ending">
+        <div class="big-heart">💜</div>
+
+        <h2>Ikaw pa rin. Ikaw lang.</h2>
+
+        <p>
+            Happy 8th Monthsary, my love!<br>
+            My beautiful wife, my cutie little princess. 🫶
+        </p>
+
+        <p style="margin-top:20px;">
+            A new year, more months, more years, more laughter,
+            more memories, and more dreams that we'll make
+            come true together.
+        </p>
+
+        <div class="divider">🌸 ✧ 💜 ✧ 🌸</div>
+
+        <p style="color:#f5c9ff;">
+            I love you endlessly, Mommy. 🥺
+        </p>
+    </section>
+
+    <footer>
+        MADE WITH ALL MY LOVE, JUST FOR YOU 💜
+        <br><br>
+        Happy 8th Monthsary & Happy New Year 🌷
+    </footer>
+
+</main>
+
+
+
+</body>
+</html>
